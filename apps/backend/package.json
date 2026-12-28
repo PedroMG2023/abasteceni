@@ -15,9 +15,9 @@
     "sembrar:administrador": "node dist/scripts/sembrar-administrador.js"
   },
   "dependencies": {
-    "@nestjs/common": "11.2.7",
-    "@nestjs/core": "11.2.7",
-    "@nestjs/platform-express": "11.2.7",
+    "@nestjs/common": "11.2.15",
+    "@nestjs/core": "11.2.15",
+    "@nestjs/platform-express": "11.2.15",
     "argon2": "0.45.1",
     "class-transformer": "0.5.1",
     "class-validator": "0.15.1",
@@ -30,7 +30,7 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@nestjs/testing": "11.2.7",
+    "@nestjs/testing": "11.2.15",
     "@testcontainers/postgresql": "12.2.1",
     "@types/express": "5.0.6",
     "@types/jest": "30.0.0",

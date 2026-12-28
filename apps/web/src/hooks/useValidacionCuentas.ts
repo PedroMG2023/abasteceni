@@ -44,7 +44,15 @@ export function useValidacionCuentas() {
     async (id: string) => {
       try {
         const documento = await cliente.obtenerRegistroLegal(id);
-        window.open(URL.createObjectURL(documento), '_blank', 'noopener');
+        const url = URL.createObjectURL(documento);
+        const ventana = window.open(url, '_blank', 'noopener');
+        if (ventana) {
+          ventana.opener = null;
+          window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        } else {
+          URL.revokeObjectURL(url);
+          setAviso('El navegador bloqueó la apertura del documento.');
+        }
       } catch {
         setAviso('No se pudo abrir el documento de registro legal.');
       }

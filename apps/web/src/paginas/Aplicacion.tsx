@@ -8,11 +8,19 @@ export function Aplicacion() {
   const ruta = useRuta();
   return (
     <>
-      <nav aria-label="Principal">
-        <a href="#/">Inicio</a>
-        <a href="#/registro">Registrar cuenta</a>
-        <a href="#/sesion">Iniciar sesión</a>
-      </nav>
+      <header className="barra-superior">
+        <nav className="navegacion" aria-label="Principal">
+          <a className="marca" href="#/">
+            <span className="marca-simbolo" aria-hidden="true">A</span>
+            <span>AbasteceNi</span>
+          </a>
+          <div className="navegacion-enlaces">
+            <a href="#/" aria-current={ruta === 'inicio' ? 'page' : undefined}>Inicio</a>
+            <a href="#/registro" aria-current={ruta === 'registro' ? 'page' : undefined}>Registrar cuenta</a>
+            <a className="navegacion-sesion" href="#/sesion" aria-current={ruta === 'sesion' ? 'page' : undefined}>Iniciar sesión</a>
+          </div>
+        </nav>
+      </header>
       {ruta === 'registro' ? <PaginaRegistro /> : ruta === 'sesion' ? <PaginaInicioSesion /> : <PaginaInicio />}
     </>
   );

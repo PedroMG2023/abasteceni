@@ -35,9 +35,13 @@ export function PaginaRegistro() {
   };
 
   return (
-    <main>
-      <h1>Registrar una cuenta comercial</h1>
-      <form ref={formulario} onSubmit={alEnviar} noValidate>
+    <main className="pagina-formulario">
+      <div className="encabezado-formulario">
+        <p className="etiqueta">Alta de cuenta</p>
+        <h1>Registrar una cuenta comercial</h1>
+        <p>Complete la información de su empresa. Todos los campos son obligatorios.</p>
+      </div>
+      <form className="formulario-tarjeta" ref={formulario} onSubmit={alEnviar} noValidate>
         {aviso && <AvisoFormulario tipo="error" texto={aviso} />}
         {CAMPOS_REGISTRO.map((definicion) => (
           <CampoFormulario

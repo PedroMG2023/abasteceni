@@ -2,16 +2,26 @@
    desplazamiento horizontal (SYS-NFN-09) y foco visible para el teclado
    (SYS-NFN-12, WCAG 2.1). */
 :root {
-  font-family: system-ui, sans-serif;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  color: #1a1a1a;
-  background: #ffffff;
+  color: #17212b;
+  background: #f4f7f8;
+  font-synthesis: none;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0.75rem 1rem; background: #0b4f6c; }
-nav a { color: #ffffff; }
-main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+.barra-superior { background: #083d4a; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+.navegacion { min-height: 4.5rem; max-width: 72rem; margin: 0 auto; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.marca { display: inline-flex; align-items: center; gap: 0.65rem; color: #ffffff; font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+.marca-simbolo { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 0.65rem; background: #e8b44f; color: #083d4a; font-size: 1.15rem; }
+.navegacion-enlaces { display: flex; align-items: center; gap: 0.25rem; }
+.navegacion-enlaces a { padding: 0.55rem 0.75rem; border-radius: 0.5rem; color: #dcecf0; text-decoration: none; font-weight: 700; }
+.navegacion-enlaces a:hover { background: rgb(255 255 255 / 10%); color: #ffffff; }
+.navegacion-enlaces a[aria-current='page'] { background: rgb(255 255 255 / 12%); color: #ffffff; }
+.navegacion-enlaces .navegacion-sesion { margin-left: 0.25rem; background: #e8b44f; color: #083d4a; }
+.navegacion-enlaces .navegacion-sesion:hover { background: #f3c86d; color: #083d4a; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.25rem; }
 .campo { display: flex; flex-direction: column; margin-bottom: 1rem; }
 label { font-weight: 600; }
 input, select, button { font: inherit; width: 100%; padding: 0.6rem; border: 1px solid #5c5c5c; border-radius: 4px; }
@@ -31,3 +41,50 @@ button:disabled { opacity: 0.7; }
 .acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .acciones button { width: auto; }
 textarea { font: inherit; width: 100%; padding: 0.6rem; border: 1px solid #5c5c5c; border-radius: 4px; }
+
+.pagina-inicio { min-height: calc(100vh - 4.5rem); padding: 2rem 1.25rem 3rem; }
+.presentacion { position: relative; min-height: 23rem; overflow: hidden; display: flex; align-items: flex-end; padding: 3.25rem; border-radius: 1.25rem; background: linear-gradient(135deg, #083d4a 0%, #12627a 70%, #1d7f8d 100%); color: #ffffff; box-shadow: 0 1.25rem 3rem rgb(8 61 74 / 18%); }
+.presentacion::after { content: ''; position: absolute; width: 22rem; height: 22rem; right: -6rem; top: -8rem; border: 4rem solid rgb(232 180 79 / 18%); border-radius: 50%; }
+.presentacion-contenido { position: relative; z-index: 1; max-width: 43rem; }
+.etiqueta { margin: 0 0 0.55rem; color: #b9dde5; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.presentacion h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5.25rem); line-height: 0.95; letter-spacing: -0.05em; }
+.presentacion-texto { max-width: 38rem; margin: 1.25rem 0 1.75rem; color: #e8f3f5; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.presentacion-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.boton { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.75rem 1.1rem; border-radius: 0.55rem; font-weight: 800; text-decoration: none; }
+.boton-principal { background: #e8b44f; color: #083d4a; }
+.boton-principal:hover { background: #f3c86d; }
+.boton-secundario { border: 1px solid rgb(255 255 255 / 55%); color: #ffffff; }
+.boton-secundario:hover { background: rgb(255 255 255 / 10%); }
+.estado-servicio { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.75rem; border: 1px solid rgb(255 255 255 / 18%); border-radius: 999px; background: rgb(4 40 48 / 72%); font-size: 0.85rem; }
+.indicador { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #d1a55b; }
+.indicador-operativo { background: #54d58c; box-shadow: 0 0 0 3px rgb(84 213 140 / 15%); }
+.indicador-sin-respuesta { background: #ff8c7a; }
+.beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+.beneficios article { min-height: 10.5rem; padding: 1.25rem; border: 1px solid #dce6e8; border-radius: 0.85rem; background: #ffffff; }
+.beneficios h2 { margin: 0.4rem 0 0.35rem; font-size: 1.05rem; }
+.beneficios p { margin: 0; color: #596770; }
+.beneficio-numero { color: #0b7187; font-size: 0.78rem; font-weight: 800; }
+.pagina-formulario { max-width: 44rem; padding-top: 2.5rem; }
+.pagina-sesion { max-width: 36rem; }
+.encabezado-formulario { margin-bottom: 1.25rem; }
+.encabezado-formulario h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; }
+.encabezado-formulario p:last-child { color: #596770; }
+.encabezado-formulario .etiqueta { color: #0b7187; }
+.formulario-tarjeta { padding: 1.25rem; border: 1px solid #dce6e8; border-radius: 1rem; background: #ffffff; box-shadow: 0 0.75rem 2rem rgb(23 33 43 / 7%); }
+.formulario-tarjeta input, .formulario-tarjeta select, .formulario-tarjeta textarea { background: #ffffff; }
+.formulario-tarjeta button { min-height: 3rem; font-weight: 800; border-radius: 0.55rem; }
+
+@media (max-width: 680px) {
+  .navegacion { align-items: flex-start; flex-direction: column; padding-top: 0.65rem; padding-bottom: 0.65rem; }
+  .navegacion-enlaces { width: 100%; overflow-x: auto; }
+  .navegacion-enlaces a { white-space: nowrap; }
+  .pagina-inicio { min-height: auto; padding: 1rem; }
+  .presentacion { min-height: 28rem; align-items: flex-end; padding: 2rem 1.25rem 5.25rem; }
+  .presentacion::after { width: 15rem; height: 15rem; right: -8rem; top: -7rem; }
+  .presentacion-acciones { flex-direction: column; }
+  .boton { width: 100%; }
+  .estado-servicio { left: 1.25rem; right: auto; }
+  .beneficios { grid-template-columns: 1fr; }
+  .pagina-formulario { padding: 1.25rem 1rem 2rem; }
+  .formulario-tarjeta { padding: 1rem; }
+}
