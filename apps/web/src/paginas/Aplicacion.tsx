@@ -10,7 +10,7 @@ export function Aplicacion() {
     <>
       <header className="barra-superior">
         <nav className="navegacion" aria-label="Principal">
-          <a className="marca" href="#/" aria-label="AbasteceNi - Inicio">
+          <a className="marca" href="#/">
             <span className="marca-simbolo" aria-hidden="true">A</span>
             <span>AbasteceNi</span>
           </a>
