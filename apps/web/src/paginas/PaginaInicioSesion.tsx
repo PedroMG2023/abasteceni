@@ -30,9 +30,13 @@ export function PaginaInicioSesion() {
   };
 
   return (
-    <main>
-      <h1>Iniciar sesión</h1>
-      <form onSubmit={alEnviar}>
+    <main className="pagina-formulario pagina-sesion">
+      <div className="encabezado-formulario">
+        <p className="etiqueta">Acceso seguro</p>
+        <h1>Iniciar sesión</h1>
+        <p>Ingrese sus credenciales para continuar a su cuenta.</p>
+      </div>
+      <form className="formulario-tarjeta" onSubmit={alEnviar} noValidate>
         {aviso && <AvisoFormulario tipo="error" texto={aviso} />}
         <div className="campo">
           <label htmlFor="sesion-correo">Correo electrónico</label>
