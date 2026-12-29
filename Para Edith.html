@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Edith</title>
+<meta name="claude:search" content="Carta de amor navideña animada para Edith. Se toca un sobre y la carta aparece poco a poco entre corazones.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+.ded{font-family:'Great Vibes','Dancing Script',cursive!important;font-weight:400!important;font-size:2.9rem!important;line-height:1.25;color:#ffd9e1;text-shadow:0 0 14px #ff6f91;padding:0 12px}
+:root{--bg:#4a0d22;--paper:#fff6f3;--ink:#3b1420;--rose:#e8496a;--soft:#ffc2cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--paper);font-family:Lora,Georgia,serif;text-align:center}
+h1{font:700 2.6rem 'Dancing Script',cursive;margin:0 0 24px}
+#cover{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#env{width:min(78vw,300px);aspect-ratio:3/2;position:relative;border:0;padding:0;cursor:pointer;background:var(--soft);border-radius:8px;animation:beat 1.6s ease-in-out infinite}
+#env:before{content:"";position:absolute;inset:0 0 40% 0;background:var(--rose);clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font-size:3rem}
+@keyframes beat{50%{transform:scale(1.05)}}
+.js #letter{display:none;}
+#letter{max-width:34rem;margin:0 auto;padding:24px 16px 60px}
+article{background:var(--paper);color:var(--ink);border-radius:10px;padding:28px 22px;text-align:left;line-height:1.75}
+.js article p{opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s}
+.js article p.on{opacity:1;transform:none}
+.h{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards;will-change:transform,opacity}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+.gift{position:fixed;top:-3rem;z-index:1;pointer-events:none;opacity:0;animation:gift-fall linear forwards;will-change:transform,opacity}
+@keyframes gift-fall{0%{transform:translate3d(0,-5vh,0) rotate(-12deg);opacity:0}10%,90%{opacity:.8}100%{transform:translate3d(var(--drift),110vh,0) rotate(350deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#env{animation:none}.h,.gift{display:none}#lights i{animation:none}.js article p{opacity:1;transform:none;transition:none}}
+#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #1f6b45;z-index:5;pointer-events:none}
+#lights i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blink 1.4s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.3;box-shadow:none}}
+.deco{font-size:2rem;letter-spacing:10px;margin:8px 0 16px}
+article{border:4px double var(--rose);box-shadow:0 0 30px #e8496a99}
+#cover,#letter{padding-top:40px}
+.lilies{display:flex;justify-content:center;gap:10px;margin:6px 0 14px}.lilies svg{width:76px;height:76px}.lilies svg:nth-child(2){width:100px;height:100px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cpath id='h' d='M18 30C2 19 5 8 12 8c3 0 5 2 6 5 1-3 3-5 6-5 7 0 10 11-6 22Z' fill='%23ff8fc0' fill-opacity='.22'/%3E%3Cpath d='M53 62C41 54 43 46 48 46c3 0 4 1 5 4 1-3 2-4 5-4 5 0 7 8-5 16Z' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E")}
+.stickers{text-align:center;font-size:2rem;margin-top:14px}.stickers span{display:inline-block;margin:0 -3px;transform:rotate(-14deg);filter:drop-shadow(0 2px 2px #0004)}.stickers span:nth-child(even){transform:rotate(12deg) translateY(8px)}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="lights" aria-hidden="true"></div>
+<main id="cover">
+<div class="deco">🎄🌹🎁</div>
+<h1 class="ded">Para Edith,<br>mi niña preciosa,<br>mi delirio</h1>
+<div class="lilies"></div>
+<button id="env" aria-label="Abrir la carta" aria-expanded="false" aria-controls="letter"><span>❤️</span></button>
+<p>Toca el sobre o desliza hacia abajo ⬇️</p>
+</main>
+<section id="letter">
+<div class="deco">🤍💌🩷</div>
+<h1>Feliz Navidad, Edith</h1>
+<div class="lilies"></div>
+<div class="deco">🌹💞🌹</div>
+<article>
+<p>Muy feliz Navidad, mi amor lindo. Espero que la estés pasando bien hoy 24 y también hoy 25, xd jaja.</p>
+<p>Quiero desearte una feliz Navidad, mi niña. En verdad no sabes cuánto quisiera poder estar contigo, a tu lado, y hoy a las 12 poder ser el primero en desearte feliz Navidad, y besarte y abrazarte.</p>
+<p>No sabes las ganas que tengo de eso: sentir tus manos, que tu pelo se nos atraviese en medio del beso y reírnos de eso por lo tierno. Y honestamente sí sería chistoso, xd.</p>
+<p>Tal vez este año no estoy físicamente contigo, pero te llevo toda la noche conmigo. Estás en mi mente y en mi corazón todo el tiempo; no hay un momento en el que no te piense.</p>
+<p>Y desde aquí te mando un gran beso de unos 5 minutos (mínimo),<br>y un gran abrazo, y de paso una pequeña manoseada 🫦😶‍🌫️🫪</p>
+<p>Te quiero mucho, en verdad que sí. De corazón te digo esto: cada día me desespero más y más por hablar contigo. Me estoy enamorando día tras día al saber algo nuevo de ti, lo que sea. Me encanta.</p>
+<p>Tanto, que es como leer un libro súper interesante del que quieres saber más y más, porque te intriga y te genera muchas emociones. Tú serías tan increíble e interesante como la saga completa de Harry Potter y muchas sagas; sería, mejor dicho, una biblioteca entera.</p>
+<p>Y te pido a ti y a Dios que me permitas conocerte y leerte más, sin fin, hasta conocer lo más grande y profundo, hasta tus pensamientos más tontos y vergonzosos.</p>
+<p>Te quiero, Edith, y te prometo que pronto, sí o sí, vamos a estar juntos. Vamos a tener navidades y muchas actividades juntos, y compartidas en familia.</p>
+<p>No soy de presentar a cualquiera ante mi familia, pero en mi corazón siento que estaré haciendo bien en presentarte. Quiero hacerlo y lo haré, de eso no tengas duda,</p>
+<p>porque con total seguridad sé que es lo que quiero contigo. Y créeme que va más allá de solo platicar y pasar el rato jugando. Lo que yo quiero es lo más bonito y genuino que te puedas imaginar, pero elevado a la quinta potencia.</p>
+<p>Y te prometo que cuando estemos juntos trataré de reponer todos estos años que perdimos de una u otra forma :3</p>
+<p>No te puedo decir que te puedo dar todo, pero sí lo intentaré, y lo poco que tengo te lo ofrezco y te lo doy con mucho cariño y amor, mi niña preciosa. I love you ❤️</p>
+<div class="stickers" aria-hidden="true"><span>🩷</span><span>🤍</span><span>❤️</span><span>🤍</span><span>🩷</span></div>
+</article>
+<div class="deco">🎁🎄⛄🎄🎁</div>
+</section>
+<script>
+const petal='M50 50C36 36 38 16 50 3C62 16 64 36 50 50Z';
+const lily='<svg viewBox="0 0 100 100" aria-hidden="true">'+[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 50 50)"><path d="${petal}" fill="#fff6f3" stroke="#ff8fc0" stroke-width="1.5"/><path d="M50 46V18" stroke="#e8496a" stroke-width="2"/></g>`).join('')+[30,150,270].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M50 50V28" stroke="#8bbf6a" stroke-width="2"/><circle cx="50" cy="27" r="3.5" fill="#ffb52e"/></g>`).join('')+'</svg>';
+document.querySelectorAll('.lilies').forEach(d=>d.innerHTML=lily.repeat(3));
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heart(){
+if(reduceMotion||document.hidden)return;
+const h=document.createElement('span');
+h.className='h';
+h.textContent=['❤️','💕','💗','💘','🌹','❄️','❄️','✨'][Math.floor(Math.random()*8)];
+h.style.left=(5+Math.random()*90)+'vw';
+h.style.fontSize=(14+Math.random()*20)+'px';
+h.style.animationDuration=(6+Math.random()*6)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),12000);
+}
+if(!reduceMotion)setInterval(heart,700);
+function fallingGift(){
+if(reduceMotion||document.hidden)return;
+const gift=document.createElement('span');
+gift.className='gift';
+gift.textContent='🎁';
+gift.setAttribute('aria-hidden','true');
+gift.style.left=(5+Math.random()*90)+'vw';
+gift.style.fontSize=(22+Math.random()*18)+'px';
+gift.style.setProperty('--drift',(Math.random()*16-8)+'vw');
+gift.style.animationDuration=(8+Math.random()*6)+'s';
+gift.addEventListener('animationend',()=>gift.remove(),{once:true});
+document.body.appendChild(gift);
+}
+if(!reduceMotion)setInterval(fallingGift,1400);
+for(let i=0;i<14;i++){const b=document.createElement('i');b.style.setProperty('--c',['#ff4d4d','#ffd34d','#4dd67a','#ff8fc0'][i%4]);b.style.animationDelay=i%3*.45+'s';document.getElementById('lights').appendChild(b)}
+const env=document.getElementById('env');
+const cover=document.getElementById('cover');
+const letter=document.getElementById('letter');
+env.addEventListener('click',()=>{
+env.setAttribute('aria-expanded','true');
+cover.setAttribute('aria-hidden','true');
+cover.style.display='none';
+letter.style.display='block';
+window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+document.querySelectorAll('article p').forEach((p,i)=>{
+if(reduceMotion){p.classList.add('on');return;}
+setTimeout(()=>p.classList.add('on'),300+i*1800);
+});
+});
+</script>
+</body>
+</html>
