@@ -24,7 +24,9 @@ article{background:var(--paper);color:var(--ink);border-radius:10px;padding:28px
 .js article p.on{opacity:1;transform:none}
 .h{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards;will-change:transform,opacity}
 @keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){#env{animation:none}.h{display:none}#lights i{animation:none}.js article p{opacity:1;transform:none;transition:none}}
+.gift{position:fixed;top:-3rem;z-index:1;pointer-events:none;opacity:0;animation:gift-fall linear forwards;will-change:transform,opacity}
+@keyframes gift-fall{0%{transform:translate3d(0,-5vh,0) rotate(-12deg);opacity:0}10%,90%{opacity:.8}100%{transform:translate3d(var(--drift),110vh,0) rotate(350deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#env{animation:none}.h,.gift{display:none}#lights i{animation:none}.js article p{opacity:1;transform:none;transition:none}}
 #lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #1f6b45;z-index:5;pointer-events:none}
 #lights i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blink 1.4s ease-in-out infinite alternate}
 @keyframes blink{to{opacity:.3;box-shadow:none}}
@@ -86,6 +88,20 @@ document.body.appendChild(h);
 setTimeout(()=>h.remove(),12000);
 }
 if(!reduceMotion)setInterval(heart,700);
+function fallingGift(){
+if(reduceMotion||document.hidden)return;
+const gift=document.createElement('span');
+gift.className='gift';
+gift.textContent='🎁';
+gift.setAttribute('aria-hidden','true');
+gift.style.left=(5+Math.random()*90)+'vw';
+gift.style.fontSize=(22+Math.random()*18)+'px';
+gift.style.setProperty('--drift',(Math.random()*16-8)+'vw');
+gift.style.animationDuration=(8+Math.random()*6)+'s';
+gift.addEventListener('animationend',()=>gift.remove(),{once:true});
+document.body.appendChild(gift);
+}
+if(!reduceMotion)setInterval(fallingGift,1400);
 for(let i=0;i<14;i++){const b=document.createElement('i');b.style.setProperty('--c',['#ff4d4d','#ffd34d','#4dd67a','#ff8fc0'][i%4]);b.style.animationDelay=i%3*.45+'s';document.getElementById('lights').appendChild(b)}
 const env=document.getElementById('env');
 const cover=document.getElementById('cover');
